@@ -233,7 +233,7 @@
 
   console.log(
     "%c prodbykwiz %c\n> полез в консоль — уважаю.\n> промокод: %c" + PROMO + "%c — скидка 25% на первый бит. назови его при заказе.",
-    "background:#0b0b0b;color:#f4f3f0;font:700 13px monospace;padding:2px 6px", "color:#5d5c58;font-family:monospace",
-    "background:#0b0b0b;color:#f4f3f0;font-family:monospace;font-weight:700;padding:1px 6px", "color:#5d5c58;font-family:monospace"
+    "background:#0c1f4a;color:#eef3fa;font:700 13px monospace;padding:2px 6px", "color:#4f6489;font-family:monospace",
+    "background:#0c1f4a;color:#eef3fa;font-family:monospace;font-weight:700;padding:1px 6px", "color:#4f6489;font-family:monospace"
   );
 })();
