@@ -1,142 +1,302 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ru">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>prodbykwiz!</title>
-  <meta name="description" content="beatmaker and guitarist">
-  <meta name="theme-color" content="#0f1535">
-  <meta property="og:title" content="prodbykwiz!">
-  <meta property="og:description" content="beatmaker and guitarist">
+  <title>prodbykwiz — гитарные биты: shoegaze, alt-rock, электроника</title>
+  <meta name="description" content="Биты с живой гитарой: shoegaze, alt-rock и электроника. Слушай, выбирай лицензию и пиши напрямую.">
+  <meta name="theme-color" content="#07090d">
+  <meta property="og:title" content="prodbykwiz">
+  <meta property="og:description" content="Гитарные биты: shoegaze, alt-rock, электроника. Лицензии от $50.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230f1535%27/%3E%3Ccircle cx=%2716%27 cy=%2724%27 r=%2714%27 fill=%27%238c9bd4%27/%3E%3C/svg%3E">
-
-  <!-- Прячем страницу до старта интро-анимации (с запасным таймером, если CDN не ответит) -->
-  <script>
-    document.documentElement.classList.add('is-loading');
-    setTimeout(function () { document.documentElement.classList.remove('is-loading'); }, 2500);
-  </script>
-
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css?v=4">
-
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script defer src="script.js?v=4"></script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/six-caps-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scan" aria-hidden="true"></div>
+  <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
-  <main>
+  <a class="skip" href="#main">к содержимому</a>
 
-    <!-- Один CD-диск на обе секции: верх пересекает заголовок, низ — фразу второго экрана.
-         Положение и размер подгоняет script.js, он же крутит диск, пока играет бит -->
-    <div class="shape" aria-hidden="true">
-      <div class="shape__disc">
-        <div class="shape__cd"></div>
-        <span class="shape__orbit"></span>
-        <span class="shape__ring"></span>
-      </div>
+  <!-- ======= HEADER ======= -->
+  <header class="header">
+    <div class="header__brand">
+      <button class="logo-disc" type="button" aria-label="Пластинка" data-disc>
+        <svg viewBox="-12 -12 24 24" aria-hidden="true">
+          <circle r="11.5" class="ld-body"/>
+          <circle r="8.5" class="ld-groove"/><circle r="6.5" class="ld-groove"/>
+          <circle r="4.2" class="ld-label"/>
+          <rect x="-.5" y="-4" width="1" height="2.2" class="ld-mark"/>
+          <circle r="1" class="ld-hole"/>
+        </svg>
+      </button>
+      <a class="wordmark" href="#top">prod<span>by</span>kwiz</a>
     </div>
 
-    <!-- ===== СЕКЦИЯ 1 ===== -->
-    <section class="screen hero">
-      <div class="overlap">
-        <h1 class="giant giant--hero">prodbykwiz!</h1>
+    <nav class="nav" id="nav" aria-label="Разделы">
+      <a href="#beats"><span>[01]</span> биты</a>
+      <a href="#licenses"><span>[02]</span> лицензии</a>
+      <a href="#about"><span>[03]</span> обо мне</a>
+      <a href="#contact"><span>[04]</span> связь</a>
+    </nav>
+
+    <a class="btn btn--accent btn--sm header__cta" href="#licenses">купить бит</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav" data-burger>
+      <span class="burger__label">меню</span>
+      <span class="burger__lines" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </header>
+
+  <main id="main">
+    <!-- ======= HERO ======= -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__deck" aria-hidden="true">
+        <svg class="deck" viewBox="-130 -120 260 250">
+          <defs>
+            <radialGradient id="vinyl" r=".5">
+              <stop offset=".3" stop-color="#111214"/><stop offset=".85" stop-color="#0b0c0e"/><stop offset="1" stop-color="#151619"/>
+            </radialGradient>
+            <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#bcd2f0" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <path id="labelArc" d="M0 -27A27 27 0 1 1 -.01 -27"/>
+          </defs>
+          <!-- platter / dial -->
+          <circle class="d-dial" r="112"/>
+          <circle class="d-dial d-dial--fine" r="108"/>
+          <circle class="d-platter" r="104"/>
+          <!-- record: rotated by JS -->
+          <g class="d-record" data-record>
+            <circle r="100" fill="url(#vinyl)" class="d-edge"/>
+            <g class="d-grooves" data-grooves></g>
+            <circle class="d-band" r="58"/><circle class="d-band" r="74"/><circle class="d-band" r="88"/>
+            <circle class="d-label" r="34"/>
+            <circle class="d-label-ring" r="31"/>
+            <text class="d-label-text"><textPath href="#labelArc">PRODBYKWIZ · SIDE A · 33⅓ RPM · PRODBYKWIZ · SIDE A ·</textPath></text>
+            <rect class="d-mark" x="-1.2" y="-22" width="2.4" height="8"/>
+            <circle class="d-hole" r="3.2"/>
+          </g>
+          <!-- static light sheen -->
+          <path class="d-sheen" d="M-70.7 -70.7A100 100 0 0 1 -25.9 -96.6L0 0Z M70.7 70.7A100 100 0 0 1 25.9 96.6L0 0Z" fill="url(#sheen)"/>
+          <!-- tonearm -->
+          <g class="d-arm" data-arm>
+            <circle class="d-arm-base" cx="118" cy="-92" r="13"/>
+            <circle class="d-arm-pivot" cx="118" cy="-92" r="4"/>
+            <path class="d-arm-tube" d="M118 -92L100 40L74 62"/>
+            <rect class="d-arm-head" x="62" y="56" width="16" height="9" transform="rotate(-40 70 60)"/>
+          </g>
+        </svg>
       </div>
 
-      <div class="hero__blocks">
-        <div class="block">
-          <h2 class="block__title">hi im</h2>
-          <p class="block__text">a beatmaker and<br>guitarist</p>
-        </div>
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__word">Prod</span>
+        <span class="hero__word">by</span>
+        <span class="hero__word">Kwiz</span>
+      </h1>
 
-        <div class="block">
-          <h2 class="block__title">my prods</h2>
-          <ul class="block__text block__list">
-            <li>cardinparis</li>
-            <li>shalapay</li>
-            <li>ЗоХа</li>
-            <li>кира перкосет</li>
-          </ul>
-        </div>
-
-        <div class="block">
-          <p class="block__title block__title--small">and others</p>
-        </div>
+      <div class="hero__foot">
+        <p class="hero__lead">Гитарные биты для тех, кому немного грустно. Shoegaze, alt-rock и электроника — живая гитара, холодные текстуры, плотный низ.</p>
+        <a class="btn btn--accent btn--lg" href="#beats">Слушать биты <span aria-hidden="true">-&gt;</span></a>
       </div>
     </section>
 
-    <!-- ===== СЕКЦИЯ 2 ===== -->
-    <section class="screen about">
-      <div class="about__cols">
-        <div class="block">
-          <h2 class="block__title">my background</h2>
-          <p class="block__text">im a 16 yo beatmaker from rus.<br>i love music so much that 11<br>yo me decided i would become<br>a popular musician. but i<br>didnt know where to start. i<br>downloaded fl and started<br>learning to play the guitar</p>
+    <!-- ======= MARQUEE ======= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__scale"><div class="marquee__track">
+        <div class="stamp">
+          <span>shoegaze — alt-rock — меланхолия — электроника — живая гитара — </span>
+          <span>shoegaze — alt-rock — меланхолия — электроника — живая гитара — </span>
+          <span>shoegaze — alt-rock — меланхолия — электроника — живая гитара — </span>
         </div>
-
-        <div class="block">
-          <h2 class="block__title">my creation</h2>
-          <p class="block__text">over time, ive produced more<br>than 500 beats across<br>various styles. i primarily<br>create rage and rock beats. i<br>also have a band, and we<br>play a variety of songs<br>together</p>
+        <div class="stamp">
+          <span>shoegaze — alt-rock — меланхолия — электроника — живая гитара — </span>
+          <span>shoegaze — alt-rock — меланхолия — электроника — живая гитара — </span>
+          <span>shoegaze — alt-rock — меланхолия — электроника — живая гитара — </span>
         </div>
-      </div>
+      </div></div>
+    </div>
 
-      <div class="overlap">
-        <p class="giant giant--path">im currently on the path to<br>realizing my dream.</p>
-      </div>
+    <!-- ======= [01] БИТЫ ======= -->
+    <section class="section beats" id="beats" aria-labelledby="beats-title">
+      <h2 class="section__title" id="beats-title"><span class="idx">[01]</span> <span class="tall">биты</span></h2>
 
-      <!-- Аудиоплеер. Треки настраиваются в script.js (массив TRACKS) -->
-      <div class="player" id="player" role="group" aria-label="beat player">
-        <div class="player__main">
-          <button class="player__toggle" type="button" data-action="toggle" aria-label="play">
-            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>
-            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
-          </button>
-
-          <div class="player__body">
-            <div class="player__meta">
-              <span class="player__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-              <span class="player__title" data-role="title"></span>
-              <span class="player__time" data-role="time">0:00 / 0:00</span>
-            </div>
-            <div class="player__wave">
-              <div class="player__bars" data-role="bars" aria-hidden="true"></div>
-              <input class="player__seek" data-role="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="seek">
-            </div>
+      <!--
+        Добавить бит: скопируй <li class="track"> и поменяй data-src, data-title, название и длительность.
+        Аудио класть в папку audio/.
+      -->
+      <ol class="tracks" data-tracks>
+        <li class="track" data-src="audio/pusillanimous.mp3" data-title="pusillanimous">
+          <button class="track__play" type="button" aria-label="Играть pusillanimous" data-play><i aria-hidden="true"></i></button>
+          <div class="track__main">
+            <h3 class="track__title">pusillanimous</h3>
+            <div class="wave" data-wave role="slider" tabindex="0" aria-label="Перемотка" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
           </div>
-        </div>
-
-        <!-- Список треков собирается из TRACKS -->
-        <div class="player__list" data-role="list"></div>
-      </div>
-
-      <footer class="contact">
-        <p class="contact__text">did i spark your interest? message me on my social media:</p>
-
-        <ul class="socials">
-          <li>
-            <a class="socials__link" href="https://t.me/prodbykwiz" target="_blank" rel="noopener" aria-label="telegram">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.6c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.4l-4.7-1.5c-1-.3-1-1 .2-1.5L20.5 3.3c.9-.3 1.6.2 1.4 1z"/></svg>
-            </a>
-          </li>
-          <li>
-            <a class="socials__link" href="https://instagram.com/prodbykwiz" target="_blank" rel="noopener" aria-label="instagram">
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.15" fill="currentColor" stroke="none"/></svg>
-            </a>
-          </li>
-          <li>
-            <a class="socials__link" href="https://youtube.com/@prodbykwiz" target="_blank" rel="noopener" aria-label="youtube">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>
-            </a>
-          </li>
-        </ul>
-      </footer>
+          <p class="track__time mono"><span data-cur>00:00</span> / <span data-dur>02:03</span></p>
+          <a class="track__buy" href="#licenses" data-buy>купить</a>
+        </li>
+        <li class="track" data-src="audio/evil-ways.mp3" data-title="evil ways">
+          <button class="track__play" type="button" aria-label="Играть evil ways" data-play><i aria-hidden="true"></i></button>
+          <div class="track__main">
+            <h3 class="track__title">evil ways</h3>
+            <div class="wave" data-wave role="slider" tabindex="0" aria-label="Перемотка" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+          </div>
+          <p class="track__time mono"><span data-cur>00:00</span> / <span data-dur>02:21</span></p>
+          <a class="track__buy" href="#licenses" data-buy>купить</a>
+        </li>
+        <li class="track" data-src="audio/senseless.mp3" data-title="senseless">
+          <button class="track__play" type="button" aria-label="Играть senseless" data-play><i aria-hidden="true"></i></button>
+          <div class="track__main">
+            <h3 class="track__title">senseless</h3>
+            <div class="wave" data-wave role="slider" tabindex="0" aria-label="Перемотка" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+          </div>
+          <p class="track__time mono"><span data-cur>00:00</span> / <span data-dur>01:58</span></p>
+          <a class="track__buy" href="#licenses" data-buy>купить</a>
+        </li>
+      </ol>
+      <p class="beats__more mono">// больше битов на <a class="hl" href="https://youtube.com/@prodbykwiz" target="_blank" rel="noopener">YouTube -&gt;</a></p>
     </section>
 
+    <!-- ======= [02] ЛИЦЕНЗИИ ======= -->
+    <section class="section price" id="licenses" aria-labelledby="licenses-title">
+      <h2 class="section__title" id="licenses-title"><span class="idx">[02]</span> <span class="tall">лицензии</span></h2>
+      <p class="price__picked mono" data-picked hidden>выбран бит: <b data-picked-title></b></p>
+
+      <ol class="tariffs">
+        <li class="tariff">
+          <div class="tariff__main">
+            <h3 class="tariff__name">MP3 Lease</h3>
+            <p class="tariff__desc">MP3 320 kbps без тега. До 50 000 стримов, 1 клип, коммерческое использование.</p>
+          </div>
+          <div class="tariff__side">
+            <p class="tariff__price">$50</p>
+            <button class="tariff__order" type="button" data-order="MP3 Lease ($50)">заказать -&gt;</button>
+          </div>
+        </li>
+        <li class="tariff">
+          <div class="tariff__main">
+            <h3 class="tariff__name">WAV Lease <em>(популярное)</em></h3>
+            <p class="tariff__desc">WAV + MP3 без тега. До 200 000 стримов, 1 клип, концерты.</p>
+          </div>
+          <div class="tariff__side">
+            <p class="tariff__price">$80</p>
+            <button class="tariff__order" type="button" data-order="WAV Lease ($80)">заказать -&gt;</button>
+          </div>
+        </li>
+        <li class="tariff">
+          <div class="tariff__main">
+            <h3 class="tariff__name">Trackout</h3>
+            <p class="tariff__desc">WAV + MP3 + стемы — полная свобода сведения. До 500 000 стримов, клипы без лимита.</p>
+          </div>
+          <div class="tariff__side">
+            <p class="tariff__price">$150</p>
+            <button class="tariff__order" type="button" data-order="Trackout ($150)">заказать -&gt;</button>
+          </div>
+        </li>
+        <li class="tariff">
+          <div class="tariff__main">
+            <h3 class="tariff__name">Exclusive</h3>
+            <p class="tariff__desc">Полные права, всё без ограничений. Бит снимается с продажи. Цена — по договорённости.</p>
+          </div>
+          <div class="tariff__side">
+            <p class="tariff__price"><small>от</small> $400</p>
+            <button class="tariff__order" type="button" data-order="Exclusive (от $400)">предложить цену -&gt;</button>
+          </div>
+        </li>
+      </ol>
+
+      <p class="promo-hint mono">// 2+ бита в одном заказе — скидка 15%. оплата: USDT / TON / BTC / карта.</p>
+    </section>
+
+    <!-- ======= [03] ОБО МНЕ ======= -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <h2 class="section__title" id="about-title"><span class="idx">[03]</span> <span class="tall">кто делает звук</span></h2>
+
+      <dl class="spec">
+        <div class="spec__row">
+          <dt>кто</dt>
+          <dd><strong class="spec__big">kwiz</strong> Битмейкер и гитарист. Пишу гитару сам — живые дубли, а не лупы из паков.</dd>
+        </div>
+        <div class="spec__row">
+          <dt>звук</dt>
+          <dd>Шугейз-стены, альт-рок риффы, холодная электроника. Для артистов, которым тесно в типовых тайп-битах.</dd>
+        </div>
+        <div class="spec__row">
+          <dt>работал с</dt>
+          <dd>
+            <ul class="credits">
+              <li><b>cardinparis</b> — «мне 22» <span>co-prod</span></li>
+              <li><b>shalapay</b> <span>prod</span></li>
+              <li><b>ЗоХа</b> <span>prod</span></li>
+              <li><b>кира перкосет</b> <span>prod</span></li>
+            </ul>
+          </dd>
+        </div>
+        <div class="spec__row">
+          <dt>как купить</dt>
+          <dd>
+            <ol class="flow">
+              <li><b>бит</b>слушаешь и выбираешь</li>
+              <li><b>лицензия</b>MP3, WAV, стемы или эксклюзив</li>
+              <li><b>заявка</b>пишешь в Telegram или на почту</li>
+              <li><b>оплата</b>крипта или карта</li>
+              <li><b>файлы</b>за 12–24 часа</li>
+            </ol>
+          </dd>
+        </div>
+        <div class="spec__row spec__row--fun">
+          <dt>кастом</dt>
+          <dd>Нужен бит под конкретный трек или референс — пиши, обсудим. Бесплатных битов не даю.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ======= [04] СВЯЗЬ ======= -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <h2 class="section__title" id="contact-title"><span class="idx">[04]</span> <span class="tall">связь</span></h2>
+      <p class="contact__lead">Напиши название бита и лицензию — пришлю реквизиты.</p>
+      <ul class="links">
+        <li class="link-row">
+          <a class="link-row__main" href="https://t.me/againbored" target="_blank" rel="noopener">
+            <span class="link-row__name">Telegram</span>
+            <span class="link-row__handle mono">@againbored</span>
+          </a>
+          <button class="copy" type="button" data-copy="@againbored">копировать</button>
+        </li>
+        <li class="link-row">
+          <a class="link-row__main" href="mailto:prodbykwiz@gmail.com">
+            <span class="link-row__name">Email</span>
+            <span class="link-row__handle mono">prodbykwiz@gmail.com</span>
+          </a>
+          <button class="copy" type="button" data-copy="prodbykwiz@gmail.com">копировать</button>
+        </li>
+        <li class="link-row">
+          <a class="link-row__main" href="https://youtube.com/@prodbykwiz" target="_blank" rel="noopener">
+            <span class="link-row__name">YouTube</span>
+            <span class="link-row__handle mono">@prodbykwiz</span>
+          </a>
+        </li>
+      </ul>
+    </section>
   </main>
 
+  <footer class="footer">
+    <span>© 2026 prodbykwiz</span>
+    <a href="#top" class="footer__up">наверх ↑</a>
+  </footer>
+
+  <!-- toast -->
+  <div class="toast" role="status" aria-live="polite" data-toast hidden>
+    <p class="toast__text" data-toast-text></p>
+    <button class="toast__copy" type="button" data-toast-copy hidden>скопировать</button>
+    <button class="toast__close" type="button" aria-label="Закрыть" data-toast-close>
+      <svg viewBox="0 0 10 10"><path d="M1 1L9 9M9 1L1 9"/></svg>
+    </button>
+  </div>
+
+  <audio data-audio preload="none" controlslist="nodownload noplaybackrate"></audio>
+  <script src="main.js?v=3" defer></script>
 </body>
 </html>
