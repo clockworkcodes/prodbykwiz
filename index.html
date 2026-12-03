@@ -13,7 +13,7 @@
   <link rel="preload" href="assets/fonts/kwiz-tall.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/kwiz-tall-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/kwiz-body.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <!-- фильтры: рваный край бумаги и «ксерокс» (выпавшая краска) -->
@@ -36,6 +36,23 @@
     <symbol id="cross" viewBox="-20 -20 40 40"><path d="M-1-18 1 17M-17 1 18-1" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
     <symbol id="scribble" viewBox="0 0 200 200"><path d="M104 18C54 14 16 52 18 102s44 86 92 82 74-44 70-90-46-78-96-70C44 30 24 70 34 112c10 44 58 66 98 52 38-14 56-56 42-94" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M100 60v80M60 100h80" stroke="currentColor" stroke-width="2.5"/></symbol>
     <symbol id="arrow" viewBox="0 0 64 24"><path d="M2 13C20 11 40 12 58 12M46 3l13 9-13 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <!-- детские рисунки карандашом -->
+    <filter id="pencil" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="5" result="g"/>
+      <feDisplacementMap in="SourceGraphic" in2="g" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.5" numOctaves="1" seed="2" result="t"/>
+      <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 1.85" result="tm"/>
+      <feComposite in="d" in2="tm" operator="in"/>
+    </filter>
+    <symbol id="k-sun" viewBox="-60 -60 120 120"><g stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M-24-2C-25-16-12-27 2-26 17-25 26-13 25 1 24 16 12 26-2 25-16 24-25 13-24-2Z"/><path d="M-20-14C-12-24 6-28 19-18" stroke-width="1.4"/><path d="M0-33 1-46M24-24 33-33M33 1 46 2M23 25 31 35M-1 32-2 45M-24 23-33 32M-32-2-45-3M-23-25-31-35"/><path d="M-10-8v3M9-8v3M-9 13Q0 5 9 13"/><path d="M-10-1Q-14 6-10 8-6 6-10-1Z"/></g></symbol>
+    <symbol id="k-cloud" viewBox="0 0 140 120"><g stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M22 58C10 58 8 40 22 38 22 22 42 18 50 28 56 12 84 12 88 30 104 24 118 38 108 52 120 58 112 72 98 68L28 70C16 70 12 60 22 58Z"/><path d="M52 47v3M80 47v3M57 60Q66 53 75 60"/><path d="M30 82 26 94M50 86 46 98M70 82 66 94M90 86 86 98M108 80 105 90M40 104 37 113M80 104 77 113"/></g></symbol>
+    <symbol id="k-kid" viewBox="0 0 120 160"><g stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M40 50C28 50 24 36 32 28 40 20 56 22 58 34 60 46 52 52 40 50Z"/><path d="M34 26 31 20M42 23V16M50 25 53 19"/><path d="M36 35v3M48 35v3M36 46Q42 41 48 46M35 40Q33 44 35 46"/><path d="M42 51 40 95M41 62 28 80M41 62 56 76M40 95 30 120M40 95 50 120"/><path d="M56 76C66 60 70 44 82 30" stroke-width="1.6" stroke-dasharray="1 5"/><path d="M82 30C70 26 68 8 80 4 94 0 100 18 90 26 88 28 84 30 82 30Z"/><path d="M82 30 80 35H85Z"/><path d="M78 10Q80 7 84 8" stroke-width="1.6"/></g></symbol>
+    <symbol id="k-flower" viewBox="0 0 100 140"><g stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M30 100 70 100 64 132 36 132Z"/><path d="M27 100H73" stroke-width="1.6"/><path d="M50 100C50 70 56 50 72 44 82 40 86 50 80 58"/><path d="M74 64C74 58 86 58 86 64 86 70 74 70 74 64Z"/><path d="M74 69Q68 79 74 83 78 77 74 69M80 71Q78 83 83 85 85 77 80 71M86 69Q90 79 85 83 82 77 86 69"/><path d="M50 82C40 76 34 80 32 86 40 88 46 86 50 82Z"/><path d="M84 122Q88 118 92 122 88 126 84 122Z"/></g></symbol>
+    <symbol id="k-heart" viewBox="0 0 100 90"><g stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50 80C30 64 10 50 12 30 14 14 34 10 46 24L50 30C54 14 74 8 86 20 96 32 86 52 50 80Z"/><path d="M50 30 44 42 54 50 46 62 52 72"/></g></symbol>
+    <symbol id="k-cat" viewBox="0 0 120 120"><g stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M34 44C30 30 36 22 40 14L50 28C56 26 64 26 70 28L80 14C86 24 90 32 86 46 84 62 70 68 60 68 46 68 36 60 34 44Z"/><path d="M45 41Q49 44 53 41M67 41Q71 44 75 41M56 55Q60 51 64 55"/><path d="M48 46Q46 50 48 53"/><path d="M44 52 30 50M44 56 30 58M76 52 90 50M76 56 90 58" stroke-width="1.6"/><path d="M40 64C28 80 30 108 42 112H80C92 108 92 80 80 64"/><path d="M84 108C100 108 106 96 100 86"/></g></symbol>
+    <symbol id="k-moon" viewBox="0 0 120 110"><g stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M70 14C46 14 30 34 32 56 34 80 56 96 80 92 60 84 50 66 54 46 58 30 66 20 70 14Z"/><path d="M41 50Q45 54 49 50M43 66Q47 63 51 66"/><path d="M80 22H90L80 32H90M96 6H103L96 13H103" stroke-width="2"/><path d="M100 58V68M95 63H105" stroke-width="1.8"/></g></symbol>
+    <symbol id="k-house" viewBox="0 0 120 120"><g stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M24 60 60 28 96 60M32 56V104H88V56"/><path d="M52 104V80H68V104M38 66H50V78H38ZM44 66V78M38 72H50"/><path d="M76 44V30H84V50"/><path d="M80 26Q74 20 80 16 86 12 80 6"/><path d="M14 20 11 30M30 10 27 20M104 14 101 24M110 40 107 50" stroke-width="1.8"/></g></symbol>
+    <symbol id="k-guitar" viewBox="0 0 120 150"><g stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M52 90C40 82 26 92 32 104 24 112 30 134 48 134 64 136 76 126 72 112 80 106 78 92 66 88 62 86 56 88 52 90Z"/><path d="M58 94 86 24M84 24 90 8 98 12 90 28"/><path d="M50 102C56 102 58 110 52 112 46 114 44 104 50 102Z"/><path d="M56 104 84 30M60 106 88 32" stroke-width="1.3"/><path d="M42 120 56 124"/></g></symbol>
   </svg>
   <div class="grain" aria-hidden="true"></div>
 
@@ -79,6 +96,8 @@
           <svg class="d d--circle"><use href="#scribble"/></svg>
           <span class="d d--halftone"></span>
           <span class="d d--tape"></span>
+          <svg class="kid kid--sun" aria-hidden="true"><use href="#k-sun"/></svg>
+          <svg class="kid kid--heart-hero" aria-hidden="true"><use href="#k-heart"/></svg>
         </div>
         <h1 class="logo" id="hero-title"><span class="logo__ink">prod. by kwiz!</span></h1>
         <p class="collage__sub">гитарные биты для тех, кому немного грустно</p>
@@ -96,11 +115,12 @@
           <span class="slip__text">лицензии<br>и цены</span>
           <svg class="slip__arrow" aria-hidden="true"><use href="#arrow"/></svg>
         </a>
-        <a class="slip slip--ink" href="https://t.me/againbored" target="_blank" rel="noopener">
+        <a class="slip slip--ink" href="https://t.me/prodbykwiz" target="_blank" rel="noopener">
           <svg class="slip__icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.8 3.5c.7.5 1.6.1 1.8-.7l3.2-15.4c.2-1-.8-1.8-1.7-1.5ZM9.6 14l8.6-7.4-6.6 8.9-.3 3.2Z" fill="currentColor"/></svg>
           <span class="slip__text">написать</span>
           <svg class="slip__arrow" aria-hidden="true"><use href="#arrow"/></svg>
         </a>
+        <svg class="kid kid--kid" aria-hidden="true"><use href="#k-kid"/></svg>
         <p class="menu__foot">(( prod. by kwiz! © 2026 ))</p>
       </nav>
     </section>
@@ -116,6 +136,7 @@
     <!-- ======= БИТЫ ======= -->
     <section class="section beats" id="beats" aria-labelledby="beats-title">
       <header class="section__head">
+        <svg class="kid kid--cloud" aria-hidden="true"><use href="#k-cloud"/></svg>
         <h2 class="title" id="beats-title" data-t="последние биты">последние биты</h2>
         <p class="section__sub">слушай целиком — тег только в начале</p>
       </header>
@@ -159,6 +180,7 @@
     <!-- ======= ЛИЦЕНЗИИ ======= -->
     <section class="section price" id="licenses" aria-labelledby="licenses-title">
       <header class="section__head">
+        <svg class="kid kid--cat" aria-hidden="true"><use href="#k-cat"/></svg>
         <h2 class="title" id="licenses-title" data-t="лицензии">лицензии</h2>
         <p class="section__sub">выбери бит выше, потом формат</p>
       </header>
@@ -198,6 +220,7 @@
     <!-- ======= ОБО МНЕ ======= -->
     <section class="section about" id="about" aria-labelledby="about-title">
       <header class="section__head">
+        <svg class="kid kid--guitar" aria-hidden="true"><use href="#k-guitar"/></svg>
         <h2 class="title" id="about-title" data-t="кто делает звук">кто делает звук</h2>
         <p class="section__sub">битмейкер и гитарист</p>
       </header>
@@ -207,6 +230,7 @@
           <svg class="d about__star" aria-hidden="true"><use href="#star"/></svg>
           <p class="about__big">kwiz!</p>
           <p>Пишу гитару сам — живые дубли, а не лупы из паков. Шугейз-стены, альт-рок риффы, холодная электроника. Для артистов, которым тесно в типовых тайп-битах.</p>
+          <svg class="kid kid--flower" aria-hidden="true"><use href="#k-flower"/></svg>
           <p class="about__custom">Нужен бит под конкретный трек или референс — пиши, обсудим. Бесплатных битов не даю.</p>
         </div>
 
@@ -234,16 +258,18 @@
     <!-- ======= СВЯЗЬ ======= -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <header class="section__head">
+        <svg class="kid kid--moon" aria-hidden="true"><use href="#k-moon"/></svg>
+        <svg class="kid kid--house" aria-hidden="true"><use href="#k-house"/></svg>
         <h2 class="title" id="contact-title" data-t="связь">связь</h2>
         <p class="section__sub">напиши название бита и лицензию — пришлю реквизиты</p>
       </header>
       <ul class="links">
         <li class="link-row">
-          <a class="link-row__main" href="https://t.me/againbored" target="_blank" rel="noopener">
+          <a class="link-row__main" href="https://t.me/prodbykwiz" target="_blank" rel="noopener">
             <span class="link-row__name">telegram</span>
-            <span class="link-row__handle">@againbored</span>
+            <span class="link-row__handle">@prodbykwiz</span>
           </a>
-          <button class="copy" type="button" data-copy="@againbored">копировать</button>
+          <button class="copy" type="button" data-copy="@prodbykwiz">копировать</button>
         </li>
         <li class="link-row">
           <a class="link-row__main" href="mailto:prodbykwiz@gmail.com">
@@ -263,7 +289,7 @@
   </main>
 
   <footer class="footer">
-    <span>(( prod. by kwiz! © 2026 ))</span>
+    <span>(( prod. by kwiz! © 2026 )) <svg class="kid kid--heart-foot" aria-hidden="true"><use href="#k-heart"/></svg></span>
     <a href="#top" class="footer__up">наверх ↑</a>
   </footer>
 
@@ -277,6 +303,6 @@
   </div>
 
   <audio data-audio preload="none" controlslist="nodownload noplaybackrate"></audio>
-  <script src="main.js?v=6" defer></script>
+  <script src="main.js?v=7" defer></script>
 </body>
 </html>

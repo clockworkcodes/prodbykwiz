@@ -4,7 +4,7 @@
 (() => {
   "use strict";
 
-  const TELEGRAM = "againbored";
+  const TELEGRAM = "prodbykwiz";
   const PROMO = "kwiz25";
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];

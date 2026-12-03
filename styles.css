@@ -14,6 +14,7 @@
   --ink-2: #22375f;
   --muted: #4f6489;
   --line: #a5b4cc;
+  --pencil: #3a5fb4;
 
   --f-tall: "Kwiz Tall", "Arial Narrow", sans-serif;
   --f-text: "Kwiz Body", "Arial Narrow", sans-serif;
@@ -185,6 +186,23 @@ ul, ol { list-style: none; }
 .slip--ink { color: var(--sheet); }
 .slip--ink::before { background: var(--wear), var(--ink); }
 .menu__foot { text-align: center; font: 400 20px/1 var(--f-mono); letter-spacing: .04em; margin-top: 4px; }
+
+/* ---------- детские рисунки карандашом ---------- */
+.kid { position: absolute; color: var(--pencil); filter: url(#pencil); pointer-events: none; overflow: visible; }
+.kid--sun { width: clamp(100px, 20cqw, 190px); height: clamp(100px, 20cqw, 190px); left: 44%; top: 1%; transform: rotate(-8deg); }
+.kid--heart-hero { width: 74px; height: 66px; left: 5%; bottom: 6%; transform: rotate(-14deg); }
+.menu { position: relative; }
+.kid--kid { position: relative; width: 150px; height: 198px; align-self: flex-end; margin: -10px 10px -60px 0; transform: rotate(4deg); }
+.section__head { position: relative; }
+.kid--cloud { width: clamp(120px, 13vw, 190px); height: clamp(103px, 11.1vw, 163px); left: calc(50% - clamp(260px, 30vw, 430px)); top: -10px; transform: rotate(-6deg); }
+.kid--cat { width: clamp(110px, 11vw, 160px); height: clamp(110px, 11vw, 160px); left: calc(50% + clamp(150px, 17vw, 250px)); top: 10px; transform: rotate(5deg); }
+.kid--guitar { width: clamp(96px, 9vw, 136px); height: clamp(120px, 11.2vw, 170px); left: calc(50% + clamp(220px, 27vw, 380px)); top: -4px; transform: rotate(18deg); }
+.kid--moon { width: clamp(110px, 11vw, 160px); height: clamp(100px, 10vw, 146px); left: calc(50% - clamp(200px, 20vw, 300px)); top: -20px; transform: rotate(-10deg); }
+.kid--house { width: clamp(104px, 10vw, 150px); height: clamp(104px, 10vw, 150px); left: calc(50% + clamp(130px, 13vw, 200px)); top: 30px; }
+.about__note { position: relative; }
+.kid--flower { width: 96px; height: 134px; right: 18px; bottom: 16px; }
+.about__custom { padding-right: 110px; }
+.kid--heart-foot { position: relative; display: inline-block; width: 30px; height: 27px; vertical-align: -4px; margin-left: 6px; }
 
 /* ---------- бегущая строка ---------- */
 .ticker {
@@ -372,6 +390,12 @@ body.is-playing .ticker__track { animation-duration: 18s; }
   .link-row { grid-template-columns: 1fr; gap: 0; }
   .copy { justify-self: start; margin-bottom: 14px; }
   .toast { left: var(--pad); right: var(--pad); bottom: 16px; }
+  .kid--cloud { left: 0; top: -96px; }
+  .kid--cat { left: auto; right: 0; top: -60px; }
+  .kid--guitar { left: auto; right: 0; top: -70px; }
+  .kid--moon { left: 0; top: -70px; }
+  .kid--house { left: auto; right: 0; top: -70px; }
+  .kid--kid { margin-bottom: -30px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
