@@ -89,15 +89,6 @@
   }, { rootMargin: "-45% 0px -50% 0px" });
   navLinks.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
 
-  /* ---------- record grooves (generated once) ---------- */
-  const NS = "http://www.w3.org/2000/svg";
-  const grooves = $("[data-grooves]");
-  for (let r = 37; r <= 98; r += 1.3) {
-    const c = document.createElementNS(NS, "circle");
-    c.setAttribute("r", r.toFixed(2));
-    c.setAttribute("stroke-opacity", (0.018 + ((r * 7) % 5) * 0.006).toFixed(3));
-    grooves.append(c);
-  }
 
   /* ---------- waveforms (decorative, seeded by title) ---------- */
   const BARS = 96;
@@ -223,44 +214,32 @@
     });
   });
 
-  /* ---------- record: вращение от скролла + 33⅓ об/мин при игре ---------- */
-  const record = $("[data-record]");
-  let angle = 0, lastScroll = scrollY, last = performance.now();
-  const RPM = 33.333;
-  function spin(now) {
-    const dt = Math.min(0.05, (now - last) / 1000);
-    last = now;
-    const ds = scrollY - lastScroll;
-    lastScroll = scrollY;
-    if (!reduceMotion) {
-      angle += ds * 0.12;
-      if (!audio.paused) angle += (RPM / 60) * 360 * dt;
-    }
-    record.setAttribute("transform", `rotate(${angle.toFixed(2)})`);
-    requestAnimationFrame(spin);
+  /* ---------- сцена: провода медленно уходят вниз при скролле ---------- */
+  const scene = $("[data-scene]");
+  let sceneRaf = 0;
+  const moveScene = () => {
+    sceneRaf = 0;
+    const y = Math.min(scrollY, innerHeight * 1.2);
+    scene.style.transform = `translate3d(0, ${(y * 0.28).toFixed(1)}px, 0)`;
+  };
+  if (!reduceMotion) {
+    addEventListener("scroll", () => { if (!sceneRaf) sceneRaf = requestAnimationFrame(moveScene); }, { passive: true });
   }
-  requestAnimationFrame(spin);
 
-  /* ---------- easter egg: 5 кликов по пластинке в лого ---------- */
-  const disc = $("[data-disc]");
-  let clicks = 0, logoRot = 0, resetTimer;
-  disc.addEventListener("click", () => {
+  /* ---------- easter egg: 5 кликов по фонарю в лого ---------- */
+  const lamp = $("[data-lamp]");
+  let clicks = 0, resetTimer;
+  lamp.addEventListener("click", () => {
     clicks += 1;
     clearTimeout(resetTimer);
-    resetTimer = setTimeout(() => { clicks = 0; disc.classList.remove("is-spinning"); }, 1600);
-    logoRot += 36 * clicks;
-    disc.classList.add("is-jolt");
-    disc.style.setProperty("--logo-rot", `${logoRot}deg`);
-    setTimeout(() => disc.classList.remove("is-jolt"), 180);
-    if (clicks >= 3) {
-      disc.style.setProperty("--spin-dur", `${(1.2 / (clicks - 2)).toFixed(2)}s`);
-      disc.classList.add("is-spinning");
-    }
+    resetTimer = setTimeout(() => { clicks = 0; lamp.classList.remove("is-flicker"); }, 1600);
+    lamp.style.setProperty("--flick", `${(1.4 / clicks).toFixed(2)}s`);
+    lamp.classList.add("is-flicker");
     if (clicks >= 5) {
       clicks = 0;
       clearTimeout(resetTimer);
-      setTimeout(() => disc.classList.remove("is-spinning"), 900);
-      showToast(`> SCRATCH UNLOCKED: промокод ${PROMO} — скидка 25% на первый бит.`, { egg: true, copyValue: PROMO });
+      setTimeout(() => lamp.classList.remove("is-flicker"), 900);
+      showToast(`> свет погас. промокод ${PROMO} — скидка 25% на первый бит.`, { egg: true, copyValue: PROMO });
       toastCopy.focus({ preventScroll: true });
     }
   });
