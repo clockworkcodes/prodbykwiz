@@ -1,0 +1,6 @@
+kwiz-tall*.woff2, kwiz-text.woff2 — modified DejaVu Sans (horizontally condensed, subset),
+renamed "Kwiz Tall" / "Kwiz Text" as the Bitstream Vera license requires for modified versions.
+DejaVu changes are in the public domain. Bitstream Vera: Copyright (c) 2003 Bitstream, Inc.
+Full license: https://dejavu-fonts.github.io/License.html
+
+jetbrains-mono-*.woff2 — JetBrains Mono, SIL Open Font License 1.1.

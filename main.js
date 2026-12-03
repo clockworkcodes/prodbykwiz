@@ -8,8 +8,7 @@
   const PROMO = "kwiz25";
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const fmt = (s) => {
+    const fmt = (s) => {
     if (!Number.isFinite(s)) return "00:00";
     const m = Math.floor(s / 60), x = Math.floor(s % 60);
     return `${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}`;
@@ -214,19 +213,7 @@
     });
   });
 
-  /* ---------- сцена: провода медленно уходят вниз при скролле ---------- */
-  const scene = $("[data-scene]");
-  let sceneRaf = 0;
-  const moveScene = () => {
-    sceneRaf = 0;
-    const y = Math.min(scrollY, innerHeight * 1.2);
-    scene.style.transform = `translate3d(0, ${(y * 0.28).toFixed(1)}px, 0)`;
-  };
-  if (!reduceMotion) {
-    addEventListener("scroll", () => { if (!sceneRaf) sceneRaf = requestAnimationFrame(moveScene); }, { passive: true });
-  }
-
-  /* ---------- easter egg: 5 кликов по фонарю в лого ---------- */
+  /* ---------- easter egg: 5 кликов по звезде в лого ---------- */
   const lamp = $("[data-lamp]");
   let clicks = 0, resetTimer;
   lamp.addEventListener("click", () => {
@@ -239,14 +226,14 @@
       clicks = 0;
       clearTimeout(resetTimer);
       setTimeout(() => lamp.classList.remove("is-flicker"), 900);
-      showToast(`> свет погас. промокод ${PROMO} — скидка 25% на первый бит.`, { egg: true, copyValue: PROMO });
+      showToast(`> звезда упала. промокод ${PROMO} — скидка 25% на первый бит.`, { egg: true, copyValue: PROMO });
       toastCopy.focus({ preventScroll: true });
     }
   });
 
   console.log(
     "%c prodbykwiz %c\n> полез в консоль — уважаю.\n> промокод: %c" + PROMO + "%c — скидка 25% на первый бит. назови его при заказе.",
-    "background:#86a6cf;color:#05070b;font:700 13px monospace;padding:2px 6px", "color:#8690a0;font-family:monospace",
-    "background:#86a6cf;color:#05070b;font-family:monospace;font-weight:700;padding:1px 6px", "color:#8690a0;font-family:monospace"
+    "background:#0b0b0b;color:#f4f3f0;font:700 13px monospace;padding:2px 6px", "color:#5d5c58;font-family:monospace",
+    "background:#0b0b0b;color:#f4f3f0;font-family:monospace;font-weight:700;padding:1px 6px", "color:#5d5c58;font-family:monospace"
   );
 })();
