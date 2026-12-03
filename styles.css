@@ -14,12 +14,15 @@
   --ink-2: #22375f;
   --muted: #4f6489;
   --line: #a5b4cc;
-  --pencil: #3a5fb4;
 
   --f-tall: "Kwiz Tall", "Arial Narrow", sans-serif;
   --f-text: "Kwiz Body", "Arial Narrow", sans-serif;
   --f-mono: "Kwiz Body", "Arial Narrow", sans-serif;
 
+  /* живой шум для свечения */
+  --static-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='1' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .36 0 0 0 0 .82 3 0 0 0 -1.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --static-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='1' seed='23' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .96 0 0 0 0 1 3.2 0 0 0 -1.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --glow: 90, 130, 235;
   --maxw: 1440px;
   --pad: max(clamp(14px, 3.4vw, 44px), calc((100vw - var(--maxw)) / 2));
   --header-h: 60px;
@@ -187,22 +190,9 @@ ul, ol { list-style: none; }
 .slip--ink::before { background: var(--wear), var(--ink); }
 .menu__foot { text-align: center; font: 400 20px/1 var(--f-mono); letter-spacing: .04em; margin-top: 4px; }
 
-/* ---------- детские рисунки карандашом ---------- */
-.kid { position: absolute; color: var(--pencil); filter: url(#pencil); pointer-events: none; overflow: visible; }
-.kid--sun { width: clamp(100px, 20cqw, 190px); height: clamp(100px, 20cqw, 190px); left: 44%; top: 1%; transform: rotate(-8deg); }
-.kid--heart-hero { width: 74px; height: 66px; left: 5%; bottom: 6%; transform: rotate(-14deg); }
 .menu { position: relative; }
-.kid--kid { position: relative; width: 150px; height: 198px; align-self: flex-end; margin: -10px 10px -60px 0; transform: rotate(4deg); }
 .section__head { position: relative; }
-.kid--cloud { width: clamp(120px, 13vw, 190px); height: clamp(103px, 11.1vw, 163px); left: calc(50% - clamp(260px, 30vw, 430px)); top: -10px; transform: rotate(-6deg); }
-.kid--cat { width: clamp(110px, 11vw, 160px); height: clamp(110px, 11vw, 160px); left: calc(50% + clamp(150px, 17vw, 250px)); top: 10px; transform: rotate(5deg); }
-.kid--guitar { width: clamp(96px, 9vw, 136px); height: clamp(120px, 11.2vw, 170px); left: calc(50% + clamp(220px, 27vw, 380px)); top: -4px; transform: rotate(18deg); }
-.kid--moon { width: clamp(110px, 11vw, 160px); height: clamp(100px, 10vw, 146px); left: calc(50% - clamp(200px, 20vw, 300px)); top: -20px; transform: rotate(-10deg); }
-.kid--house { width: clamp(104px, 10vw, 150px); height: clamp(104px, 10vw, 150px); left: calc(50% + clamp(130px, 13vw, 200px)); top: 30px; }
 .about__note { position: relative; }
-.kid--flower { width: 96px; height: 134px; right: 18px; bottom: 16px; }
-.about__custom { padding-right: 110px; }
-.kid--heart-foot { position: relative; display: inline-block; width: 30px; height: 27px; vertical-align: -4px; margin-left: 6px; }
 
 /* ---------- бегущая строка ---------- */
 .ticker {
@@ -220,11 +210,6 @@ body.is-playing .ticker__track { animation-duration: 18s; }
 .title {
   position: relative; display: inline-block;
   font: 400 clamp(110px, 15vw, 230px)/.82 var(--f-tall);
-}
-/* полый серый двойник под заголовком — как штамп, отпечатанный дважды */
-.title::before {
-  content: attr(data-t); position: absolute; left: .03em; top: .025em; z-index: -1;
-  color: transparent; -webkit-text-stroke: 1.5px var(--muted);
 }
 .section__sub { margin-top: 10px; font: 700 clamp(30px, 2.6vw, 40px)/1 var(--f-tall); color: var(--muted); }
 .note { margin-top: 28px; text-align: center; font: 400 21px/1.3 var(--f-mono); color: var(--muted); }
@@ -390,16 +375,156 @@ body.is-playing .ticker__track { animation-duration: 18s; }
   .link-row { grid-template-columns: 1fr; gap: 0; }
   .copy { justify-self: start; margin-bottom: 14px; }
   .toast { left: var(--pad); right: var(--pad); bottom: 16px; }
-  .kid--cloud { left: 0; top: -96px; }
-  .kid--cat { left: auto; right: 0; top: -60px; }
-  .kid--guitar { left: auto; right: 0; top: -70px; }
-  .kid--moon { left: 0; top: -70px; }
-  .kid--house { left: auto; right: 0; top: -70px; }
-  .kid--kid { margin-bottom: -30px; }
 }
+
+/* =========================================================
+   свечение: белый шум
+   ========================================================= */
+@keyframes static {
+  0% { background-position: 0 0; } 12% { background-position: -37px 61px; } 25% { background-position: 83px -22px; }
+  37% { background-position: -114px -79px; } 50% { background-position: 41px 127px; } 62% { background-position: -66px 18px; }
+  75% { background-position: 129px -101px; } 87% { background-position: -12px 93px; } 100% { background-position: 0 0; }
+}
+@keyframes breathe { 50% { opacity: .55; } }
+
+/* мягкий свет сверху и синеватая виньетка по краям */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(70% 55% at 50% 0%, rgba(255, 255, 255, .55), transparent 70%),
+    radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(var(--glow), .22) 100%);
+}
+main, .footer { position: relative; z-index: 1; }
+
+/* полоса помех, которая иногда проходит по экрану */
+.sweep {
+  position: fixed; left: 0; right: 0; top: 0; height: 22vh; z-index: 89; pointer-events: none;
+  background: var(--static-blue); background-size: 180px;
+  -webkit-mask: linear-gradient(transparent, #000 45%, #000 55%, transparent);
+          mask: linear-gradient(transparent, #000 45%, #000 55%, transparent);
+  opacity: 0; mix-blend-mode: multiply;
+  animation: static .4s steps(1) infinite, sweep 11s cubic-bezier(.5, 0, .5, 1) 2.5s infinite;
+}
+@keyframes sweep {
+  0% { transform: translateY(-30vh); opacity: 0; }
+  4% { opacity: .5; }
+  18% { transform: translateY(110vh); opacity: .5; }
+  19%, 100% { transform: translateY(110vh); opacity: 0; }
+}
+
+/* свет за курсором */
+.halo {
+  position: fixed; left: 0; top: 0; width: 360px; height: 360px; margin: -180px 0 0 -180px; z-index: 0; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(var(--glow), .28), transparent), var(--static-blue);
+  background-size: auto, 180px;
+  -webkit-mask: radial-gradient(closest-side, #000 15%, transparent); mask: radial-gradient(closest-side, #000 15%, transparent);
+  opacity: 0; transition: opacity .6s; animation: static .45s steps(1) infinite;
+}
+.halo.is-on { opacity: .55; }
+@media (pointer: coarse) { .halo { display: none; } }
+
+/* лого: светится шумом */
+.logo__ink {
+  text-shadow: 0 0 .03em rgba(255, 255, 255, .95), 0 0 .08em rgba(var(--glow), .5), 0 0 .22em rgba(var(--glow), .3);
+}
+.logo::before {
+  content: ""; position: absolute; inset: -18% -8%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(var(--glow), .32), transparent), var(--static-blue);
+  background-size: auto, 180px;
+  -webkit-mask: radial-gradient(closest-side, #000 25%, transparent); mask: radial-gradient(closest-side, #000 25%, transparent);
+  opacity: .7; animation: static .45s steps(1) infinite, breathe 4.5s ease-in-out infinite;
+}
+body.is-playing .logo::before { animation-duration: .3s, 1.6s; opacity: .95; }
+
+/* заголовки секций светятся */
+.title { text-shadow: 0 0 .04em rgba(255, 255, 255, .9), 0 0 .14em rgba(var(--glow), .35); }
+
+/* чёрные плашки: внутри белый шум, снаружи синее свечение */
+.slip--ink::after, .tariff--ink::after, .toast::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--static-white); background-size: 180px; opacity: .14; mix-blend-mode: screen;
+  animation: static .4s steps(1) infinite;
+}
+.slip--ink::before, .tariff--ink::before { filter: url(#rip) drop-shadow(0 0 16px rgba(var(--glow), .55)); }
+.slip--ink { animation: inkGlow 3.6s ease-in-out infinite; }
+@keyframes inkGlow { 50% { filter: drop-shadow(0 0 14px rgba(var(--glow), .7)); } }
+.slip--ink:hover::after { opacity: .32; }
+
+.ticker { position: relative; box-shadow: 0 0 34px rgba(var(--glow), .45); }
+.ticker::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--static-white); background-size: 180px; opacity: .12; mix-blend-mode: screen;
+  animation: static .4s steps(1) infinite;
+}
+.ticker span { text-shadow: 0 0 12px rgba(255, 255, 255, .55); }
+
+/* светлые плашки: при наведении вспыхивает шум */
+.slip:not(.slip--ink)::after, .track::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--static-blue); background-size: 180px; opacity: 0; mix-blend-mode: multiply;
+  transition: opacity .3s; animation: static .4s steps(1) infinite;
+}
+.slip:not(.slip--ink):hover::after { opacity: .22; }
+.slip:hover { filter: drop-shadow(0 0 12px rgba(var(--glow), .45)); }
+
+/* трек: играет — светится и шумит */
+.track.is-playing::after { opacity: .16; }
+.track.is-playing .track__play { animation: ring 1.6s ease-out infinite; }
+@keyframes ring {
+  0% { box-shadow: 0 0 0 0 rgba(var(--glow), .6), 0 0 18px rgba(var(--glow), .6); }
+  100% { box-shadow: 0 0 0 22px rgba(var(--glow), 0), 0 0 18px rgba(var(--glow), .6); }
+}
+.track.is-current .wave .w-prog { filter: drop-shadow(0 0 4px rgba(var(--glow), .9)); }
+.track.is-current .track__title { text-shadow: 0 0 .1em rgba(var(--glow), .45); }
+
+/* звёзды мерцают */
+.d--star1, .d--star3, .d--star5 { animation: twinkle 5s ease-in-out infinite; }
+.d--star2, .d--star4 { animation: twinkle 3.4s ease-in-out 1s infinite; }
+@keyframes twinkle { 50% { opacity: .35; scale: .86; } }
+.d--circle { animation: wobble 9s ease-in-out infinite; }
+@keyframes wobble { 50% { rotate: 14deg; scale: 1.04; } }
+
+/* =========================================================
+   анимации появления
+   ========================================================= */
+/* включение, как у старого телевизора */
+@keyframes tvOn {
+  0% { transform: scale(1.3, .004); filter: brightness(4) blur(2px); opacity: 0; }
+  25% { transform: scale(1, .004); filter: brightness(4) blur(1px); opacity: 1; }
+  55% { transform: scale(1, 1.06); filter: brightness(1.6); }
+  100% { transform: none; filter: none; }
+}
+@keyframes burst { 0% { opacity: .9; } 100% { opacity: 0; } }
+@keyframes paperIn { from { opacity: 0; translate: 0 50px; rotate: -4deg; } }
+@keyframes slipIn { from { opacity: 0; translate: 80px 0; rotate: 5deg; } }
+@keyframes flick { 0% { opacity: 0; } 8% { opacity: 1; } 12% { opacity: .15; } 22% { opacity: 1; } 27% { opacity: .35; } 40%, 100% { opacity: 1; } }
+
+.js .collage, .js .slip, .js .menu__foot, .js .logo__ink { opacity: 0; }
+.is-loaded .collage { opacity: 1; animation: paperIn .9s var(--ease) both; }
+.is-loaded .logo__ink { opacity: 1; animation: tvOn 1s cubic-bezier(.2, .8, .2, 1) .35s both; }
+.collage::after {
+  content: ""; position: absolute; inset: 6px; z-index: 3; pointer-events: none;
+  background: var(--static-blue); background-size: 180px; opacity: 0;
+  animation: static .3s steps(1) infinite;
+}
+.is-loaded .collage::after { animation: static .3s steps(1) infinite, burst .9s ease-out .25s both; }
+.is-loaded .slip { opacity: 1; animation: slipIn .8s var(--ease) both; }
+.is-loaded .slip:nth-child(1) { animation-delay: .5s; }
+.is-loaded .slip:nth-child(2) { animation-delay: .62s; }
+.is-loaded .slip:nth-child(3) { animation-delay: .74s; }
+.is-loaded .slip--ink { animation: slipIn .8s var(--ease) .74s both, inkGlow 3.6s ease-in-out 1.6s infinite; }
+.is-loaded .menu__foot { opacity: 1; transition: opacity .6s 1.2s; }
+
+/* появление при прокрутке */
+.js [data-reveal] { opacity: 0; translate: 0 44px; transition: opacity .8s var(--ease), translate .9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+.js [data-reveal].is-in { opacity: 1; translate: 0 0; }
+.js .title[data-reveal].is-in { animation: flick .9s steps(1) both; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .grain, .ticker__track, .logo-star.is-flicker svg { animation: none; }
+  .grain, .ticker__track, .logo-star.is-flicker svg, .sweep, .halo, .logo::before, [class*="d--"], .slip--ink,
+  .slip::after, .track::after, .ticker::after, .tariff--ink::after, .collage::after, .track__play { animation: none !important; }
+  .sweep { display: none; }
+  .js .collage, .js .slip, .js .menu__foot, .js .logo__ink, .js [data-reveal] { opacity: 1 !important; translate: none !important; animation: none !important; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }

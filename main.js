@@ -213,6 +213,55 @@
     });
   });
 
+  /* ---------- появление: включение экрана и проявка блоков ---------- */
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let loaded = false;
+  const markLoaded = () => { if (!loaded) { loaded = true; document.body.classList.add("is-loaded"); } };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(markLoaded);
+  setTimeout(markLoaded, 1200);
+
+  const revealTargets = [
+    ...$$(".section__head"), ...$$(".track"), ...$$(".tariff"), ...$$(".about__note"), ...$$(".about__side"),
+    ...$$(".link-row"), ...$$(".section .note"), ...$$(".title"),
+  ];
+  revealTargets.forEach((el) => {
+    el.dataset.reveal = "";
+    const sibs = [...el.parentElement.children];
+    el.style.setProperty("--i", String(Math.min(sibs.indexOf(el), 6)));
+  });
+  const revealIO = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); revealIO.unobserve(en.target); } });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  revealTargets.forEach((el) => revealIO.observe(el));
+  // запасной путь: при быстрой прокрутке всё, что уже выше низа экрана, проявляется сразу
+  let revealRaf = 0;
+  const revealPassed = () => {
+    revealRaf = 0;
+    revealTargets.forEach((el) => {
+      if (!el.classList.contains("is-in") && el.getBoundingClientRect().top < innerHeight * 0.95) {
+        el.classList.add("is-in"); revealIO.unobserve(el);
+      }
+    });
+  };
+  addEventListener("scroll", () => { if (!revealRaf) revealRaf = requestAnimationFrame(revealPassed); }, { passive: true });
+  revealPassed();
+
+  /* ---------- свет за курсором ---------- */
+  const halo = $("[data-halo]");
+  if (halo && !reduceMotion && matchMedia("(pointer: fine)").matches) {
+    let tx = innerWidth / 2, ty = innerHeight / 3, x = tx, y = ty, raf = 0;
+    const tick = () => {
+      x += (tx - x) * 0.14; y += (ty - y) * 0.14;
+      halo.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(tick) : 0;
+    };
+    addEventListener("pointermove", (e) => {
+      tx = e.clientX; ty = e.clientY; halo.classList.add("is-on");
+      if (!raf) raf = requestAnimationFrame(tick);
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => halo.classList.remove("is-on"));
+  }
+
   /* ---------- easter egg: 5 кликов по звезде в лого ---------- */
   const lamp = $("[data-lamp]");
   let clicks = 0, resetTimer;
