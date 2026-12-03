@@ -396,33 +396,6 @@ body::before {
 }
 main, .footer { position: relative; z-index: 1; }
 
-/* полоса помех, которая иногда проходит по экрану */
-.sweep {
-  position: fixed; left: 0; right: 0; top: 0; height: 22vh; z-index: 89; pointer-events: none;
-  background: var(--static-blue); background-size: 180px;
-  -webkit-mask: linear-gradient(transparent, #000 45%, #000 55%, transparent);
-          mask: linear-gradient(transparent, #000 45%, #000 55%, transparent);
-  opacity: 0; mix-blend-mode: multiply;
-  animation: static .4s steps(1) infinite, sweep 11s cubic-bezier(.5, 0, .5, 1) 2.5s infinite;
-}
-@keyframes sweep {
-  0% { transform: translateY(-30vh); opacity: 0; }
-  4% { opacity: .5; }
-  18% { transform: translateY(110vh); opacity: .5; }
-  19%, 100% { transform: translateY(110vh); opacity: 0; }
-}
-
-/* свет за курсором */
-.halo {
-  position: fixed; left: 0; top: 0; width: 360px; height: 360px; margin: -180px 0 0 -180px; z-index: 0; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(var(--glow), .28), transparent), var(--static-blue);
-  background-size: auto, 180px;
-  -webkit-mask: radial-gradient(closest-side, #000 15%, transparent); mask: radial-gradient(closest-side, #000 15%, transparent);
-  opacity: 0; transition: opacity .6s; animation: static .45s steps(1) infinite;
-}
-.halo.is-on { opacity: .55; }
-@media (pointer: coarse) { .halo { display: none; } }
-
 /* лого: светится шумом */
 .logo__ink {
   text-shadow: 0 0 .03em rgba(255, 255, 255, .95), 0 0 .08em rgba(var(--glow), .5), 0 0 .22em rgba(var(--glow), .3);
@@ -522,9 +495,8 @@ body.is-playing .logo::before { animation-duration: .3s, 1.6s; opacity: .95; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .grain, .ticker__track, .logo-star.is-flicker svg, .sweep, .halo, .logo::before, [class*="d--"], .slip--ink,
+  .grain, .ticker__track, .logo-star.is-flicker svg, .logo::before, [class*="d--"], .slip--ink,
   .slip::after, .track::after, .ticker::after, .tariff--ink::after, .collage::after, .track__play { animation: none !important; }
-  .sweep { display: none; }
   .js .collage, .js .slip, .js .menu__foot, .js .logo__ink, .js [data-reveal] { opacity: 1 !important; translate: none !important; animation: none !important; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }

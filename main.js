@@ -214,7 +214,6 @@
   });
 
   /* ---------- появление: включение экрана и проявка блоков ---------- */
-  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let loaded = false;
   const markLoaded = () => { if (!loaded) { loaded = true; document.body.classList.add("is-loaded"); } };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(markLoaded);
@@ -245,22 +244,6 @@
   };
   addEventListener("scroll", () => { if (!revealRaf) revealRaf = requestAnimationFrame(revealPassed); }, { passive: true });
   revealPassed();
-
-  /* ---------- свет за курсором ---------- */
-  const halo = $("[data-halo]");
-  if (halo && !reduceMotion && matchMedia("(pointer: fine)").matches) {
-    let tx = innerWidth / 2, ty = innerHeight / 3, x = tx, y = ty, raf = 0;
-    const tick = () => {
-      x += (tx - x) * 0.14; y += (ty - y) * 0.14;
-      halo.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(tick) : 0;
-    };
-    addEventListener("pointermove", (e) => {
-      tx = e.clientX; ty = e.clientY; halo.classList.add("is-on");
-      if (!raf) raf = requestAnimationFrame(tick);
-    }, { passive: true });
-    document.addEventListener("pointerleave", () => halo.classList.remove("is-on"));
-  }
 
   /* ---------- easter egg: 5 кликов по звезде в лого ---------- */
   const lamp = $("[data-lamp]");
