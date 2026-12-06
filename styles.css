@@ -1,5 +1,5 @@
 /* =========================================================
-   prod. by kwiz! — ксерокс, бумага, чёрно-белое
+   prodbykwiz! — ксерокс, бумага, чёрно-белое
    ========================================================= */
 
 /* шрифты: DejaVu Sans Bold, сжатый по горизонтали (Bitstream Vera license, переименован) */
@@ -128,11 +128,10 @@ ul, ol { list-style: none; }
 .collage::before { inset: 6px; }
 .logo {
   position: relative; z-index: 2; white-space: nowrap;
-  font: 400 57cqw/.86 var(--f-tall);
+  font: 400 58cqw/.86 var(--f-tall);
   margin: 0 0 .06em -.01em;
 }
-.collage__sub { position: relative; z-index: 2; font: 700 clamp(30px, 3.4vw, 52px)/1 var(--f-tall); max-width: 22ch; }
-.collage__tags { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.collage__tags { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 44px; }
 .collage__tags span {
   font: 400 20px/1 var(--f-mono);
   border: 1.5px solid var(--ink); padding: 6px 9px; border-radius: 999px;
