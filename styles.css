@@ -106,6 +106,13 @@ ul, ol { list-style: none; }
 }
 .nav a:hover::after, .nav a.is-active::after { transform: scaleX(1) rotate(-3deg); }
 .burger { display: none; align-items: center; gap: 10px; height: 40px; font: 700 28px/1 var(--f-tall); }
+/* переключатель языка: на десктопе после навигации, на мобильном перед бургером */
+.lang {
+  order: 1; min-width: 44px; height: 36px; padding: 0 10px;
+  font: 700 26px/1 var(--f-tall); border: 1.5px solid var(--ink); border-radius: 999px;
+  transition: background-color .25s var(--ease), color .25s var(--ease);
+}
+.lang:hover, .lang:focus-visible { background: var(--ink); color: var(--sheet); }
 .burger__lines { width: 22px; display: grid; gap: 6px; }
 .burger__lines i { height: 2px; background: var(--ink); transition: transform .3s var(--ease); }
 .burger[aria-expanded="true"] .burger__lines i:first-child { transform: translateY(4px) rotate(45deg); }
@@ -342,6 +349,7 @@ body.is-playing .ticker__track { animation-duration: 18s; }
   .menu { gap: 14px; }
   .about__grid { grid-template-columns: 1fr; }
   .burger { display: inline-flex; }
+  .lang { order: 0; }
   .nav {
     position: fixed; inset: var(--header-h) 0 auto; flex-direction: column; gap: 0;
     background: var(--paper); border-bottom: 2px solid var(--ink);

@@ -13,6 +13,35 @@
     const m = Math.floor(s / 60), x = Math.floor(s % 60);
     return `${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}`;
   };
+  /* ---------- язык: тексты страницы лежат в data-en, строки скрипта — здесь ---------- */
+  const T = {
+    ru: {
+      title: "prodbykwiz! — гитарные биты: shoegaze, alt-rock, электроника",
+      desc: "Биты с живой гитарой: shoegaze, alt-rock и электроника. Слушай, выбирай лицензию и пиши напрямую.",
+      copy: "скопировать", copied: "скопировано", copyFail: "не вышло — выдели вручную", copyBtn: "копировать",
+      toastCopied: "> скопировано: ", toastCopyFail: "> не удалось скопировать — выдели текст вручную",
+      audioFail: "> не получилось запустить аудио", play: "Играть", pause: "Пауза",
+      order: (beat, lic) => `Привет! Хочу купить бит${beat ? ` «${beat}»` : ""} — лицензия ${lic}.`,
+      orderOk: "> текст заявки скопирован — вставь его в чат", orderFail: "> напиши: ",
+      egg: (p) => `> звезда упала. промокод ${p} — скидка 25% на первый бит.`,
+    },
+    en: {
+      title: "prodbykwiz! — guitar beats: shoegaze, alt-rock, electronic",
+      desc: "Beats with live guitar: shoegaze, alt-rock and electronic. Listen, pick a license and message me directly.",
+      copy: "copy", copied: "copied", copyFail: "didn't work, select it manually", copyBtn: "copy",
+      toastCopied: "> copied: ", toastCopyFail: "> couldn't copy, select the text manually",
+      audioFail: "> couldn't start the audio", play: "Play", pause: "Pause",
+      order: (beat, lic) => `Hi! I'd like to buy${beat ? ` the beat "${beat}"` : " a beat"}, license ${lic}.`,
+      orderOk: "> request copied, paste it into the chat", orderFail: "> send this: ",
+      egg: (p) => `> the star fell. promo code ${p}: 25% off your first beat.`,
+    },
+  };
+  const saved = (() => { try { return localStorage.getItem("lang"); } catch { return null; } })();
+  // без сохранённого выбора: по основному языку браузера (ru/uk/be/kk → русский), остальным английский
+  let lang = saved === "ru" || saved === "en" ? saved
+    : /^(ru|uk|be|kk)\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "") ? "ru" : "en";
+  const t = (k) => T[lang][k];
+
   const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 
   /* ---------- toast ---------- */
@@ -26,7 +55,7 @@
     toast.classList.toggle("is-egg", egg);
     toastText.textContent = text;
     toastCopy.hidden = !copyValue;
-    toastCopy.textContent = "скопировать";
+    toastCopy.textContent = t("copy");
     toastCopy.dataset.value = copyValue || "";
     toast.hidden = false;
     if (!egg) toastTimer = setTimeout(hideToast, ms);
@@ -51,7 +80,7 @@
   }
   toastCopy.addEventListener("click", async () => {
     const ok = await copyText(toastCopy.dataset.value);
-    toastCopy.textContent = ok ? "скопировано" : "не вышло — выдели вручную";
+    toastCopy.textContent = ok ? t("copied") : t("copyFail");
   });
 
   /* ---------- copy contact buttons ---------- */
@@ -60,11 +89,11 @@
       const value = btn.dataset.copy;
       if (await copyText(value)) {
         btn.classList.add("is-done");
-        btn.textContent = "скопировано";
-        showToast(`> скопировано: ${value}`);
-        setTimeout(() => { btn.classList.remove("is-done"); btn.textContent = "копировать"; }, 1800);
+        btn.textContent = t("copied");
+        showToast(t("toastCopied") + value);
+        setTimeout(() => { btn.classList.remove("is-done"); btn.textContent = t("copyBtn"); }, 1800);
       } else {
-        showToast("> не удалось скопировать — выдели текст вручную");
+        showToast(t("toastCopyFail"));
       }
     });
   });
@@ -122,7 +151,7 @@
       const u = ui(current);
       u.wave.style.setProperty("--p", "0%");
       u.cur.textContent = "00:00";
-      u.btn.setAttribute("aria-label", `Играть ${current.dataset.title}`);
+      u.btn.setAttribute("aria-label", `${t("play")} ${current.dataset.title}`);
     }
     current = tr;
     tr.classList.add("is-current");
@@ -133,7 +162,7 @@
   function play(tr) {
     if (current === tr && !audio.paused) { audio.pause(); return; }
     setCurrent(tr);
-    audio.play().catch(() => showToast("> не получилось запустить аудио"));
+    audio.play().catch(() => showToast(t("audioFail")));
   }
 
   function syncState() {
@@ -141,7 +170,7 @@
     document.body.classList.toggle("is-playing", playing);
     if (!current) return;
     current.classList.toggle("is-playing", playing);
-    ui(current).btn.setAttribute("aria-label", `${playing ? "Пауза" : "Играть"} ${current.dataset.title}`);
+    ui(current).btn.setAttribute("aria-label", `${t(playing ? "pause" : "play")} ${current.dataset.title}`);
   }
   audio.addEventListener("play", syncState);
   audio.addEventListener("pause", syncState);
@@ -206,10 +235,10 @@
   }
   $$("[data-order]").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      const text = `Привет! Хочу купить бит${picked ? ` «${picked}»` : ""} — лицензия ${btn.dataset.order}.`;
+      const text = T[lang].order(picked, btn.dataset.order);
       const ok = await copyText(text);
       window.open(`https://t.me/${TELEGRAM}`, "_blank", "noopener");
-      showToast(ok ? "> текст заявки скопирован — вставь его в чат" : `> напиши: ${text}`, { copyValue: text, ms: 6000 });
+      showToast(ok ? t("orderOk") : t("orderFail") + text, { copyValue: text, ms: 6000 });
     });
   });
 
@@ -258,10 +287,37 @@
       clicks = 0;
       clearTimeout(resetTimer);
       setTimeout(() => lamp.classList.remove("is-flicker"), 900);
-      showToast(`> звезда упала. промокод ${PROMO} — скидка 25% на первый бит.`, { egg: true, copyValue: PROMO });
+      showToast(T[lang].egg(PROMO), { egg: true, copyValue: PROMO });
       toastCopy.focus({ preventScroll: true });
     }
   });
+
+  /* ---------- переключатель RU / EN ---------- */
+  const i18n = $$("*").filter((el) => [...el.attributes].some((a) => a.name.startsWith("data-en")));
+  i18n.forEach((el) => {
+    const ru = {};
+    if (el.hasAttribute("data-en")) ru.html = el.innerHTML;
+    for (const a of el.attributes) if (a.name.startsWith("data-en-")) ru[a.name.slice(8)] = el.getAttribute(a.name.slice(8));
+    el._ru = ru;
+  });
+  function setLang(next) {
+    lang = next;
+    document.documentElement.lang = lang;
+    document.title = t("title");
+    $('meta[name="description"]').content = t("desc");
+    i18n.forEach((el) => {
+      if ("html" in el._ru) el.innerHTML = lang === "en" ? el.dataset.en : el._ru.html;
+      for (const name of Object.keys(el._ru)) {
+        if (name !== "html") el.setAttribute(name, lang === "en" ? el.getAttribute("data-en-" + name) : el._ru[name]);
+      }
+    });
+    syncState();
+  }
+  $("[data-lang]").addEventListener("click", () => {
+    setLang(lang === "ru" ? "en" : "ru");
+    try { localStorage.setItem("lang", lang); } catch { /* приватный режим: просто не запоминаем */ }
+  });
+  if (lang === "en") setLang("en");
 
   console.log(
     "%c prodbykwiz %c\n> полез в консоль — уважаю.\n> промокод: %c" + PROMO + "%c — скидка 25% на первый бит. назови его при заказе.",
