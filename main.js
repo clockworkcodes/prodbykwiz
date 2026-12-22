@@ -8,32 +8,32 @@
   const PROMO = "kwiz25";
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-    const fmt = (s) => {
-    if (!Number.isFinite(s)) return "00:00";
+  const fmt = (s) => {
+    if (!Number.isFinite(s)) return "0:00";
     const m = Math.floor(s / 60), x = Math.floor(s % 60);
-    return `${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}`;
+    return `${m}:${String(x).padStart(2, "0")}`;
   };
   /* ---------- язык: тексты страницы лежат в data-en, строки скрипта — здесь ---------- */
   const T = {
     ru: {
       title: "prodbykwiz! — гитарные биты: shoegaze, alt-rock, электроника",
       desc: "Биты с живой гитарой: shoegaze, alt-rock и электроника. Слушай, выбирай лицензию и пиши напрямую.",
-      copy: "скопировать", copied: "скопировано", copyFail: "не вышло — выдели вручную", copyBtn: "копировать",
-      toastCopied: "> скопировано: ", toastCopyFail: "> не удалось скопировать — выдели текст вручную",
-      audioFail: "> не получилось запустить аудио", play: "Играть", pause: "Пауза",
-      order: (beat, lic) => `Привет! Хочу купить бит${beat ? ` «${beat}»` : ""} — лицензия ${lic}.`,
-      orderOk: "> текст заявки скопирован — вставь его в чат", orderFail: "> напиши: ",
-      egg: (p) => `> звезда упала. промокод ${p} — скидка 25% на первый бит.`,
+      copy: "скопировать", copied: "скопировано", copyFail: "не вышло, выдели вручную", copyBtn: "копировать",
+      toastCopied: "скопировано: ", toastCopyFail: "не удалось скопировать, выдели текст вручную",
+      audioFail: "не получилось запустить аудио", play: "Играть", pause: "Пауза",
+      order: (beat, lic) => `Привет! Хочу купить бит${beat ? ` «${beat}»` : ""}, лицензия ${lic}.`,
+      orderOk: "текст заявки скопирован, вставь его в чат", orderFail: "напиши: ",
+      egg: (p) => `звезда упала. промокод ${p}, скидка 25% на первый бит.`,
     },
     en: {
       title: "prodbykwiz! — guitar beats: shoegaze, alt-rock, electronic",
       desc: "Beats with live guitar: shoegaze, alt-rock and electronic. Listen, pick a license and message me directly.",
       copy: "copy", copied: "copied", copyFail: "didn't work, select it manually", copyBtn: "copy",
-      toastCopied: "> copied: ", toastCopyFail: "> couldn't copy, select the text manually",
-      audioFail: "> couldn't start the audio", play: "Play", pause: "Pause",
+      toastCopied: "copied: ", toastCopyFail: "couldn't copy, select the text manually",
+      audioFail: "couldn't start the audio", play: "Play", pause: "Pause",
       order: (beat, lic) => `Hi! I'd like to buy${beat ? ` the beat "${beat}"` : " a beat"}, license ${lic}.`,
-      orderOk: "> request copied, paste it into the chat", orderFail: "> send this: ",
-      egg: (p) => `> the star fell. promo code ${p}: 25% off your first beat.`,
+      orderOk: "request copied, paste it into the chat", orderFail: "send this: ",
+      egg: (p) => `the star fell. promo code ${p}: 25% off your first beat.`,
     },
   };
   const saved = (() => { try { return localStorage.getItem("lang"); } catch { return null; } })();
@@ -41,8 +41,6 @@
   let lang = saved === "ru" || saved === "en" ? saved
     : /^(ru|uk|be|kk)\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "") ? "ru" : "en";
   const t = (k) => T[lang][k];
-
-  const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 
   /* ---------- toast ---------- */
   const toast = $("[data-toast]");
@@ -118,19 +116,11 @@
   navLinks.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
 
 
-  /* ---------- waveforms (decorative, seeded by title) ---------- */
-  const BARS = 96;
-  function buildWave(el, seed) {
-    let rects = "";
-    let h = seed;
-    for (let i = 0; i < BARS; i++) {
-      h = Math.imul(h ^ (h >>> 13), 2654435761) >>> 0;
-      const env = 0.45 + 0.55 * Math.sin((i / BARS) * Math.PI) ** 0.6;
-      const v = Math.max(0.12, env * (0.35 + (h % 1000) / 1540));
-      const bh = (v * 100).toFixed(1);
-      rects += `<rect x="${i * 3}" y="${((100 - bh) / 2).toFixed(1)}" width="1.6" height="${bh}"/>`;
-    }
-    const svg = (cls) => `<svg class="${cls}" viewBox="0 0 ${BARS * 3} 100" preserveAspectRatio="none" aria-hidden="true">${rects}</svg>`;
+  /* ---------- waveforms: громкость трека из data-peaks ---------- */
+  function buildWave(el, peaks) {
+    const v = peaks ? peaks.split(",").map(Number) : Array(96).fill(40);
+    const rects = v.map((p, i) => `<rect x="${i * 3}" y="${(100 - p) / 2}" width="1.6" height="${p}"/>`).join("");
+    const svg = (cls) => `<svg class="${cls}" viewBox="0 0 ${v.length * 3} 100" preserveAspectRatio="none" aria-hidden="true">${rects}</svg>`;
     el.innerHTML = svg("w-base") + svg("w-prog");
   }
 
@@ -140,7 +130,7 @@
   const tracks = $$(".track");
   let current = null;
 
-  tracks.forEach((tr) => buildWave($("[data-wave]", tr), hash(tr.dataset.title)));
+  tracks.forEach((tr) => buildWave($("[data-wave]", tr), tr.dataset.peaks));
 
   const ui = (tr) => ({ cur: $("[data-cur]", tr), dur: $("[data-dur]", tr), wave: $("[data-wave]", tr), btn: $("[data-play]", tr) });
 
@@ -150,7 +140,7 @@
       current.classList.remove("is-current", "is-playing");
       const u = ui(current);
       u.wave.style.setProperty("--p", "0%");
-      u.cur.textContent = "00:00";
+      u.cur.textContent = "0:00";
       u.btn.setAttribute("aria-label", `${t("play")} ${current.dataset.title}`);
     }
     current = tr;
@@ -249,8 +239,7 @@
   setTimeout(markLoaded, 1200);
 
   const revealTargets = [
-    ...$$(".section__head"), ...$$(".track"), ...$$(".tariff"), ...$$(".about__note"), ...$$(".about__side"),
-    ...$$(".link-row"), ...$$(".section .note"), ...$$(".title"),
+    ...$$(".title"), ...$$(".track"), ...$$(".tariff"), ...$$(".about__note"),
   ];
   revealTargets.forEach((el) => {
     el.dataset.reveal = "";
